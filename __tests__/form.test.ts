@@ -4,12 +4,12 @@ import { HexletCode } from "../src/formFor";
 const template = { name: "rob", job: "hexlet", gender: "m" };
 
 test("formFor without action", () => {
-  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form action="#" method="post"></form>');
+  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form method="post" action="#"></form>');
 });
 
 test("formFor with action", () => {
   expect(HexletCode.formFor(template, { url: "/users" }, () => {})).toBe(
-    '<form action="/users" method="post"></form>',
+    '<form method="post" action="/users"></form>',
   );
 });
 
@@ -20,7 +20,7 @@ test("formFor with fields generation and as", () => {
       f.input("job", { as: "textarea" });
     }),
   ).toBe(
-    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>`,
+    `<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>`,
   );
 });
 
@@ -31,7 +31,7 @@ test("formFor with fields generation and additional attributes", () => {
       f.input("job");
     }),
   ).toBe(
-    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><input name="job" type="text" value="hexlet"></form>`,
+    `<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><input name="job" type="text" value="hexlet"></form>`,
   );
 });
 
@@ -41,7 +41,7 @@ test("formFor with fields generation and redefinition", () => {
       f.input("job", { as: "textarea", rows: 50, cols: 50 });
     }),
   ).toBe(
-    `<form action="#" method="post"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>`,
+    `<form method="post" action="#"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>`,
   );
 });
 
@@ -62,6 +62,6 @@ test("formFor with submit", () => {
       f.submit("Wow");
     }),
   ).toBe(
-    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="Wow"></form>`,
+    `<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="Wow"></form>`,
   );
 });
