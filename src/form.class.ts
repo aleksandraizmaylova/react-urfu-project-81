@@ -18,8 +18,7 @@ export class Form {
     private action: Action,
   ) {}
 
-  input(name: string, attributes?: Attributes): void {
-    this.label(name);
+  input(name: string, attributes: Attributes = {}): void {
     if (attributes && attributes.hasOwnProperty("as")) {
       this.as(name, attributes);
       return;
@@ -28,17 +27,19 @@ export class Form {
       throw new Error(`Field '${name}' does not exist in the template.`);
     }
 
+    const { label, labelHtml, ...restAttributes } = attributes;
+    this.label(name, label, labelHtml);
     this.tags.push(
       new Tag("input", {
         name: name,
         ...DEFAULT_INPUT_ATTRIBUTES,
         value: this.template[name],
-        ...attributes,
+        ...restAttributes,
       }),
     );
   }
 
-  textarea(name: string, attributes?: Attributes): void {
+  textarea(name: string, attributes: Attributes = {}): void {
     if (attributes && attributes.hasOwnProperty("as")) {
       this.as(name, attributes);
       return;
@@ -47,10 +48,12 @@ export class Form {
       throw new Error(`Field '${name}' does not exist in the template.`);
     }
 
+    const { label, labelHtml, ...restAttributes } = attributes;
+    this.label(name, label, labelHtml);
     this.tags.push(
       new PairedTag(
         "textarea",
-        { ...DEFAULT_TEXTAREA_ATTRIBUTES, name: name, ...attributes },
+        { ...DEFAULT_TEXTAREA_ATTRIBUTES, name: name, ...restAttributes },
         this.template[name],
       ),
     );
@@ -65,9 +68,13 @@ export class Form {
     return `<form method="${this.action.method ?? "post"}" action="${this.action.url ?? "#"}">${tags}</form>`;
   }
 
-  private label(name: string) {
+  private label(name: string, label?: string, labelHtml: Attributes = {}): void {
     this.tags.push(
-      new PairedTag("label", { for: name }, `${name.charAt(0).toUpperCase()}${name.slice(1)}`),
+      new PairedTag(
+        "label",
+        { for: name, ...labelHtml },
+        label ?? `${name.charAt(0).toUpperCase()}${name.slice(1)}`,
+      ),
     );
   }
 

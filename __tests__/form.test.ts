@@ -65,3 +65,14 @@ test("formFor with submit", () => {
     `<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="Wow"></form>`,
   );
 });
+
+test("formFor with label", () => {
+  expect(
+    HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("name", { labelHtml: { class: "form-label", id: "name-label" }, label: "User" });
+      f.submit("Ok");
+    }),
+  ).toBe(
+    `<form method="post" action="#"><label for="name" class="form-label" id="name-label">User</label><input name="name" type="text" value="rob"><input type="submit" value="Ok"></form>`,
+  );
+});
