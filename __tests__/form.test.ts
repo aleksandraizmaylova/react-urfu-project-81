@@ -1,21 +1,21 @@
 import { expect, test } from "vitest";
-import { formFor } from "../src/formFor";
+import { HexletCode } from "../src/formFor";
 
 const template = { name: "rob", job: "hexlet", gender: "m" };
 
 test("formFor without action", () => {
-  expect(formFor(template, {}, () => {})).toBe('<form action="#" method="post"></form>');
+  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form action="#" method="post"></form>');
 });
 
 test("formFor with action", () => {
-  expect(formFor(template, { url: "/users" }, () => {})).toBe(
+  expect(HexletCode.formFor(template, { url: "/users" }, () => {})).toBe(
     '<form action="/users" method="post"></form>',
   );
 });
 
 test("formFor with fields generation and as", () => {
   expect(
-    formFor(template, { method: "post" }, (f) => {
+      HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.input("job", { as: "textarea" });
     }),
@@ -29,7 +29,7 @@ test("formFor with fields generation and as", () => {
 
 test("formFor with fields generation and additional attributes", () => {
   expect(
-    formFor(template, { method: "post" }, (f) => {
+      HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name", { class: "user-input" });
       f.input("job");
     }),
@@ -43,7 +43,7 @@ test("formFor with fields generation and additional attributes", () => {
 
 test("formFor with fields generation and redefinition", () => {
   expect(
-    formFor(template, { method: "post" }, (f) => {
+      HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("job", { as: "textarea", rows: 50, cols: 50 });
     }),
   ).toBe(`<form action="#" method="post">
@@ -54,7 +54,7 @@ test("formFor with fields generation and redefinition", () => {
 
 test("formFor with wrong field generation", () => {
   expect(() =>
-    formFor(template, { method: "post" }, (f) => {
+      HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.input("job", { as: "textarea" });
       f.input("age");
@@ -64,7 +64,7 @@ test("formFor with wrong field generation", () => {
 
 test("formFor with submit", () => {
   expect(
-    formFor(template, { method: "post" }, (f) => {
+      HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.submit("Wow");
     }),
