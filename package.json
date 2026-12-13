@@ -1,0 +1,36 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "[![hexlet-check](https://github.com/aleksandraizmaylova/react-urfu-project-81/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/aleksandraizmaylova/react-urfu-project-81/actions)",
+  "homepage": "https://github.com/aleksandraizmaylova/react-urfu-project-81#readme",
+  "bugs": {
+    "url": "https://github.com/aleksandraizmaylova/react-urfu-project-81/issues"
+  },
+  "license": "ISC",
+  "author": "Alex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aleksandraizmaylova/react-urfu-project-81.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build": "rm -rf ./dist && tsc",
+    "start": "node dist/src/index.js",
+    "start:dev": "tsx ./src/index.ts",
+    "lint": "oxlint && oxfmt --check",
+    "lint-fix": "oxfmt && oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
