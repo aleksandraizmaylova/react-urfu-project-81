@@ -19,6 +19,7 @@ export class Form {
     ) { }
 
     input(name: string, attributes?: Attributes): void {
+        this.label(name);
         if (attributes && attributes.hasOwnProperty('as')) {
             this.as(name, attributes);
             return;
@@ -42,9 +43,17 @@ export class Form {
         this.tags.push(new PairedTag('textarea', {...DEFAULT_TEXTAREA_ATTRIBUTES, 'name': name, ...attributes}, this.template[name]));
     }
 
+    submit(text: string = 'Save'): void {
+        this.tags.push(new Tag('input', {type: 'submit', value: text}));
+    }
+
     toString(): string {
         const tags = this.tags.length ? `\n${this.tags.join('\n')}\n` : '';
         return `<form action="${this.action.url ?? '#'}" method="${this.action.method ?? 'post'}">${tags}</form>`
+    }
+
+    private label(name: string) {
+        this.tags.push(new PairedTag('label', {for: name}, `${name.charAt(0).toUpperCase()}${name.slice(1)}` ));
     }
 
     private as(name: string, attributes: Attributes): void{
@@ -57,5 +66,4 @@ export class Form {
                 throw new Error(`Unknown as: ${as}`);
         }
     }
-
 }
