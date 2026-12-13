@@ -13,10 +13,10 @@
     "url": "git+https://github.com/aleksandraizmaylova/react-urfu-project-81.git"
   },
   "type": "commonjs",
-  "main": "./dist/src/index.js",
+  "main": "./src/index.js",
   "scripts": {
     "build": "rm -rf ./dist && tsc",
-    "start": "node dist/src/index.js",
+    "start": "node ./src/index.js",
     "start:dev": "tsx ./src/index.ts",
     "lint": "oxlint && oxfmt --check",
     "lint-fix": "oxfmt && oxlint --fix",
