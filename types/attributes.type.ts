@@ -1,3 +1,3 @@
 export type Attributes = {
-    [key: string]: string;
+    [key: string]: string | number;
 }
