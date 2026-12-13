@@ -1,4 +1,4 @@
 export type Action = {
-    url?: string;
-    method?: string;
-}
+  url?: string;
+  method?: string;
+};

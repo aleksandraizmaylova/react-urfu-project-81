@@ -35,9 +35,7 @@
   ],
   "overrides": [
     {
-      "files": [
-        "types/**/*.d.ts"
-      ],
+      "files": ["types/**/*.d.ts"],
       "rules": {
         "unicorn/no-empty-file": "off"
       }
