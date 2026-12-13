@@ -15,7 +15,7 @@ test("formFor with action", () => {
 
 test("formFor with fields generation and as", () => {
   expect(
-      HexletCode.formFor(template, { method: "post" }, (f) => {
+    HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.input("job", { as: "textarea" });
     }),
@@ -29,7 +29,7 @@ test("formFor with fields generation and as", () => {
 
 test("formFor with fields generation and additional attributes", () => {
   expect(
-      HexletCode.formFor(template, { method: "post" }, (f) => {
+    HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name", { class: "user-input" });
       f.input("job");
     }),
@@ -43,7 +43,7 @@ test("formFor with fields generation and additional attributes", () => {
 
 test("formFor with fields generation and redefinition", () => {
   expect(
-      HexletCode.formFor(template, { method: "post" }, (f) => {
+    HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("job", { as: "textarea", rows: 50, cols: 50 });
     }),
   ).toBe(`<form action="#" method="post">
@@ -54,7 +54,7 @@ test("formFor with fields generation and redefinition", () => {
 
 test("formFor with wrong field generation", () => {
   expect(() =>
-      HexletCode.formFor(template, { method: "post" }, (f) => {
+    HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.input("job", { as: "textarea" });
       f.input("age");
@@ -64,7 +64,7 @@ test("formFor with wrong field generation", () => {
 
 test("formFor with submit", () => {
   expect(
-      HexletCode.formFor(template, { method: "post" }, (f) => {
+    HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.submit("Wow");
     }),

@@ -2,6 +2,6 @@
   "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
   "ignoreDependencies": [
     // Запускается руками (npx ncu -u), в коде не импортируется
-    "npm-check-updates"
-  ]
+    "npm-check-updates",
+  ],
 }

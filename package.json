@@ -13,7 +13,7 @@
     "url": "git+https://github.com/aleksandraizmaylova/react-urfu-project-81.git"
   },
   "type": "commonjs",
-  "main": "index.js",
+  "main": "./dist/src/index.js",
   "scripts": {
     "build": "rm -rf ./dist && tsc",
     "start": "node dist/src/index.js",

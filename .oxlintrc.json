@@ -31,7 +31,8 @@
     "**/build/**",
     "**/coverage/**",
     "**/.venv/**",
-    "**/__snapshots__/**"
+    "**/__snapshots__/**",
+    "**/workflows/**"
   ],
   "overrides": [
     {
