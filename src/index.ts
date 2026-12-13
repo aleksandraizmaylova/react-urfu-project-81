@@ -1,3 +1,3 @@
-import { formFor } from "./formFor";
+import { HexletCode } from "./formFor";
 
-export default formFor;
+export default HexletCode;
