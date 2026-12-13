@@ -19,12 +19,9 @@ test("formFor with fields generation and as", () => {
       f.input("name");
       f.input("job", { as: "textarea" });
     }),
-  ).toBe(`<form action="#" method="post">
-<label for="name">Name</label>
-<input name="name" type="text" value="rob">
-<label for="job">Job</label>
-<textarea cols="20" rows="40" name="job">hexlet</textarea>
-</form>`);
+  ).toBe(
+    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>`,
+  );
 });
 
 test("formFor with fields generation and additional attributes", () => {
@@ -33,12 +30,9 @@ test("formFor with fields generation and additional attributes", () => {
       f.input("name", { class: "user-input" });
       f.input("job");
     }),
-  ).toBe(`<form action="#" method="post">
-<label for="name">Name</label>
-<input name="name" type="text" value="rob" class="user-input">
-<label for="job">Job</label>
-<input name="job" type="text" value="hexlet">
-</form>`);
+  ).toBe(
+    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><input name="job" type="text" value="hexlet"></form>`,
+  );
 });
 
 test("formFor with fields generation and redefinition", () => {
@@ -46,10 +40,9 @@ test("formFor with fields generation and redefinition", () => {
     HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("job", { as: "textarea", rows: 50, cols: 50 });
     }),
-  ).toBe(`<form action="#" method="post">
-<label for="job">Job</label>
-<textarea cols="50" rows="50" name="job">hexlet</textarea>
-</form>`);
+  ).toBe(
+    `<form action="#" method="post"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>`,
+  );
 });
 
 test("formFor with wrong field generation", () => {
@@ -68,9 +61,7 @@ test("formFor with submit", () => {
       f.input("name");
       f.submit("Wow");
     }),
-  ).toBe(`<form action="#" method="post">
-<label for="name">Name</label>
-<input name="name" type="text" value="rob">
-<input type="submit" value="Wow">
-</form>`);
+  ).toBe(
+    `<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob"><input type="submit" value="Wow"></form>`,
+  );
 });

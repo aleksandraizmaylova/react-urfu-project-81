@@ -61,7 +61,7 @@ export class Form {
   }
 
   toString(): string {
-    const tags = this.tags.length ? `\n${this.tags.join("\n")}\n` : "";
+    const tags = this.tags.length ? `${this.tags.join("")}` : "";
     return `<form action="${this.action.url ?? "#"}" method="${this.action.method ?? "post"}">${tags}</form>`;
   }
 
